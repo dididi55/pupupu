@@ -1,0 +1,8 @@
+Вставка: 
+sudo apt update
+sudo apt install build-essential dkms linux-headers-$(uname -r)
+ "Устройства" → "Подключить образ диска Guest Additions...".
+sudo mount /dev/cdrom /mnt
+cd /mnt
+sudo ./VBoxLinuxAdditions.run
+sudo reboot
