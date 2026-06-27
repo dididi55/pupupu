@@ -6,3 +6,65 @@ sudo mount /dev/cdrom /mnt
 cd /mnt
 sudo ./VBoxLinuxAdditions.run
 sudo reboot
+
+резерв
+sudo tar -czvf backup.tgz --exclude=/proc --exclude=/lost+found --exclude=/backup.tgz --exclude=/mnt --exclude=/sys --exclude=/dev --exclude=/tmp --exclude=/run /
+(дом стр бекап папка)
+
+Созданы точки восстановления системы - создание в линуксе непредусмотрено
+
+Созданы группы пользователей 
+sudo apt install gnome-system-tools -y
+настройки-пользователь-разблокировать
+
+приложения, разработанные для работы с низким разрешением, кор-ректно отображаются
+настройка экранов - альбомная, 1024х768(4:3), дробное масштабирование, масштаб 100\125%
+
+
+
+
+
+# Обновление системы - установка всех последних обновлений безопасности
+sudo apt update && sudo apt upgrade -y
+
+# Установка принтера: sudo apt install cups-pdf
+
+# Настройка SSH - сетевой протокол для удаленного управления
+# Обоснование: позволяет подключаться к компьютеру удаленно для администрирования
+sudo apt install -y openssh-server
+sudo systemctl enable ssh
+sudo systemctl start ssh
+sudo systemctl status ssh
+
+# Удаленное подключение к активной сессии
+hostname -I - узнаем ip
+ssh -X имя_пользователя@ip-адресс
+
+# Установка базового ПО
+# LibreOffice устанавливается через центр приложений
+sudo apt install vim git zip htop gnome-calculator
+
+# Резервное копирование
+sudo mkdir -p /backup
+sudo tar -czpvf /backup/ubuntu_backup_$(date +%Y%m%d).tar.gz \
+  --exclude=/backup \
+  --exclude=/proc \
+  --exclude=/sys \
+  --exclude=/dev \
+  --exclude=/mnt \
+  --exclude=/media \
+  --exclude=/tmp \
+  --exclude=/run \
+  --exclude=/lost+found \
+  --exclude=/var/cache/apt/archives/*.deb \
+  /
+ls -lh /backup/
+
+# Образ системы
+sudo apt install genisoimage
+mkisofs -allow-limited-size -udf -o MyISO.iso /
+
+# Группы пользователей
+sudo apt install gnome-system-tools 
+Сама настройка групп в приложении
+
